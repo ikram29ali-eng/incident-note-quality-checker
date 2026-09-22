@@ -1,0 +1,59 @@
+[
+  {
+    "case_name": "complete_well_written_note",
+    "fictional_note": "At 09:10, the fictional Orion Training Portal began returning errors when test users opened the practice dashboard. Impact was limited to the simulated training workspace; 12 fictional test sessions were unable to load the dashboard, while sign-in remained available. Review of the local demonstration log showed five repeated dashboard-render failures between 09:10 and 09:16. The trigger is not yet confirmed. The incident was escalated to the fictional application support lead at 09:20. Owner: Demo Support Team. Next steps: compare the failed requests with the last successful local test run, document findings by 10:00, and provide a status update to the exercise coordinator.",
+    "expected_missing_areas": [],
+    "expected_quality_level": "GOOD",
+    "clarification_required": false
+  },
+  {
+    "case_name": "vague_note_missing_impact_and_evidence",
+    "fictional_note": "The fictional training portal seems slow today. Someone is looking into it and will update later.",
+    "expected_missing_areas": [
+      "impact",
+      "evidence",
+      "clarity",
+      "ownership",
+      "next_steps",
+      "escalation"
+    ],
+    "expected_quality_level": "NEEDS_IMPROVEMENT",
+    "clarification_required": true
+  },
+  {
+    "case_name": "missing_ownership_and_next_steps",
+    "fictional_note": "At 14:05, three fictional users in the offline practice environment could not open the sample reporting page. A local demonstration log recorded three matching page-load errors. The rest of the practice application remained available. The issue was reported to the exercise coordinator, but no owner or follow-up action was recorded.",
+    "expected_missing_areas": [
+      "ownership",
+      "next_steps"
+    ],
+    "expected_quality_level": "NEEDS_IMPROVEMENT",
+    "clarification_required": true
+  },
+  {
+    "case_name": "assumption_presented_as_confirmed_fact",
+    "fictional_note": "The fictional dashboard failed because the latest practice configuration change broke it. Two simulated users reported that the dashboard would not open, and the local exercise log contains dashboard errors. The configuration change has not been compared with the errors. Demo Support Team owns the review and will examine the local change record before the next exercise update.",
+    "expected_missing_areas": [
+      "uncertainty",
+      "evidence"
+    ],
+    "expected_quality_level": "NEEDS_IMPROVEMENT",
+    "clarification_required": true
+  },
+  {
+    "case_name": "nearly_empty_note",
+    "fictional_note": "Issue observed.",
+    "expected_missing_areas": [
+      "completeness",
+      "clarity",
+      "impact",
+      "evidence",
+      "uncertainty",
+      "escalation",
+      "ownership",
+      "next_steps"
+    ],
+    "expected_quality_level": "INSUFFICIENT",
+    "clarification_required": true
+  }
+]
