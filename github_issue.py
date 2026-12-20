@@ -25,6 +25,7 @@ def build_issue(note: str, title: str) -> dict[str, str]:
     body = (
         "## Incident note quality review\n\n"
         f"Quality: {review['quality_level']}\n\n"
+        f"Explicitly unknown areas: {', '.join(review['unknown_areas']) or 'None'}\n\n"
         "### Note and suggested improvements\n\n"
         f"{review['proposed_improved_note']}\n\n"
         "### Clarification questions\n\n"

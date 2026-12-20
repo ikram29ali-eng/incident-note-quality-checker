@@ -95,6 +95,8 @@ class IncidentNoteQualityApp:
         self.results.configure(state=tk.NORMAL)
         self.results.delete("1.0", tk.END)
         self._write_section("Areas present", self._list_text(review["areas_present"]))
+        self._write_section("Explicitly unknown areas", self._list_text(review["unknown_areas"]))
+        self._write_section("Missing basic details", self._list_text(review["missing_details"]))
         self._write_section("Missing areas", self._list_text(review["missing_areas"]))
         self._write_section(
             "Unsupported assumptions",

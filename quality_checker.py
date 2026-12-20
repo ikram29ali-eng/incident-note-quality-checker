@@ -65,12 +65,13 @@ def _contains_any(text: str, phrases: Iterable[str]) -> bool:
 def _unsupported_assumptions(note: str) -> list[str]:
     """Return causal or certainty claims that lack nearby qualification."""
     sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", note) if part.strip()]
-    causal_markers = (" because ", " caused by ", " due to ", " broke it", " confirmed that ")
+    causal_markers = (" because ", " caused by ", " due to ", " broke it", " confirmed that ", "root cause:", "root cause is")
     qualifiers = (
         "may",
         "might",
         "possibly",
         "suspect",
+        "suspected",
         "appears",
         "seems",
         "unconfirmed",
@@ -84,7 +85,7 @@ def _unsupported_assumptions(note: str) -> list[str]:
     unsupported = []
     for sentence in sentences:
         lowered = f" {sentence.lower()} "
-        if _contains_any(lowered, causal_markers) and not _contains_any(lowered, qualifiers):
+        if _contains_any(lowered, causal_markers) and not any(re.search(r"\b" + re.escape(q) + r"\b", lowered) for q in qualifiers):
             unsupported.append(sentence)
     return unsupported
 
@@ -157,16 +158,48 @@ def _detect_areas(note: str, unsupported: list[str]) -> dict[str, bool]:
     }
 
 
-def _improved_note(note: str, missing: list[str], unsupported: list[str]) -> str:
+def _improved_note(note: str, missing: list[str], unsupported: list[str], unknown: list[str] | None = None) -> str:
     sections = [f"Observed note: {note}" if note else "Observed note: [NO NOTE PROVIDED]"]
     for area in missing:
-        sections.append(f"{LABELS[area]} {SUGGESTIONS[area]}")
+        if area in (unknown or []):
+            sections.append(f"[EXPLICITLY UNKNOWN] {area}: {SUGGESTIONS[area]}")
+        else:
+            sections.append(f"{LABELS[area]} {SUGGESTIONS[area]}")
     if unsupported:
         sections.append(
             "[ASSUMPTION REVIEW NEEDED] Treat these statements as unconfirmed unless supporting "
             f"evidence is added: {' | '.join(unsupported)}"
         )
     return "\n".join(sections)
+
+
+def _information_status(note: str, detected: dict[str, bool]) -> tuple[dict[str, str], list[str]]:
+    """Classify documentation coverage, not truth or operational readiness."""
+    lower = note.lower()
+    unknown_patterns = {
+        "impact": r"\bimpact\s*:?\s*(?:is |was )?(?:not yet known|unknown|undetermined)",
+        "evidence": r"\b(?:no (?:supporting )?(?:logs?|evidence|traces?|measurements?)(?: available)?|evidence\s*:\s*(?:unknown|unavailable|pending))\b",
+        "ownership": r"\b(?:owner\s*:\s*(?:unassigned|unknown|undecided)|no owner|ownership (?:is )?(?:unknown|unassigned))\b",
+        "escalation": r"\bescalation\s*:?\s*(?:is |was )?(?:not recorded|unknown|undecided|pending)\b",
+        "next_steps": r"\bnext (?:steps?|action)\s*:\s*(?:undecided|unknown|pending|not decided)\b",
+        "uncertainty": r"\b(?:cause|trigger)\s*(?:is |:)?\s*(?:not (?:yet )?confirmed|unknown|unconfirmed)\b",
+    }
+    statuses = {area: "stated" if detected[area] else "missing" for area in AREA_ORDER}
+    for area, pattern in unknown_patterns.items():
+        if re.search(pattern, lower):
+            statuses[area] = "explicitly_unknown"
+    # An empty label is not a supplied value.
+    for area, label in (("ownership", "owner"), ("next_steps", "next steps?"),
+                        ("impact", "impact"), ("evidence", "evidence")):
+        if re.search(r"\b" + label + r"\s*:[ \t]*(?:[.!?]|$)", lower, re.M):
+            statuses[area] = "missing"
+    # Require event, observation time, and current status separately.
+    timing = bool(re.search(r"\b\d{1,2}:\d{2}\b|\b(?:today|yesterday)\b|\b\d{4}-\d{2}-\d{2}\b", lower))
+    event = bool(re.search(r"\b(?:failed|failure|errors?|503|unavailable|slow|could not|unable to|returning)\b", lower))
+    current = bool(re.search(r"\b(?:current status|status)\s*:|\b(?:remains?|remained|still|resolved|restored|investigating|ongoing)\b", lower))
+    details = [name for name, present in (("event", event), ("observation_time", timing), ("current_status", current)) if not present]
+    statuses["completeness"] = "missing" if details else "stated"
+    return statuses, details
 
 
 def check_note(note: str) -> dict[str, object]:
@@ -177,13 +210,20 @@ def check_note(note: str) -> dict[str, object]:
     observed = note.strip()
     unsupported = _unsupported_assumptions(observed)
     detected = _detect_areas(observed, unsupported)
-    present = [area for area in AREA_ORDER if detected[area]]
-    missing = [area for area in AREA_ORDER if not detected[area]]
+    statuses, missing_details = _information_status(observed, detected)
+    present = [area for area in AREA_ORDER if statuses[area] == "stated"]
+    missing = [area for area in AREA_ORDER if statuses[area] == "missing"]
+    unknown = [area for area in AREA_ORDER if statuses[area] == "explicitly_unknown"]
+    follow_up = list(dict.fromkeys(missing + unknown))
+    # A next action without an update point is documented but incomplete.
+    update_point = bool(re.search(r"\b\d{1,2}:\d{2}\b|\b(?:in \d+ minutes?|before the next|by tomorrow)\b", re.split(r"next steps?\s*:|next action\s*:|will (?:review|examine|compare)", observed.lower())[-1]))
+    if statuses["next_steps"] == "stated" and not update_point:
+        follow_up = list(dict.fromkeys(follow_up + ["next_steps"]))
 
     word_count = len(re.findall(r"\b[\w'-]+\b", observed))
     if word_count < 3:
         quality_level = "INSUFFICIENT"
-    elif not missing and not unsupported:
+    elif not follow_up and not unsupported:
         quality_level = "GOOD"
     else:
         quality_level = "NEEDS_IMPROVEMENT"
@@ -193,10 +233,14 @@ def check_note(note: str) -> dict[str, object]:
         "quality_level": quality_level,
         "areas_present": present,
         "missing_areas": missing,
+        "unknown_areas": unknown,
+        "area_status": statuses,
+        "missing_details": missing_details,
+        "follow_up_areas": follow_up,
         "unsupported_assumptions": unsupported,
-        "clarification_questions": [QUESTIONS[area] for area in missing],
-        "improvement_suggestions": [SUGGESTIONS[area] for area in missing],
-        "proposed_improved_note": _improved_note(observed, missing, unsupported),
+        "clarification_questions": [QUESTIONS[area] for area in follow_up],
+        "improvement_suggestions": [SUGGESTIONS[area] for area in follow_up],
+        "proposed_improved_note": _improved_note(observed, follow_up, unsupported, unknown),
     }
 
 

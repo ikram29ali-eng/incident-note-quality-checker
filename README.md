@@ -181,3 +181,41 @@ GitHub publication after preview and explicit confirmation. It does not provide
 the incident-management and synchronization features of those broader tools.
 If creating an issue from an existing text file is all you need, GitHub CLI
 already supports that task.
+
+## Information Status and Follow-up
+
+Each review now includes `area_status`, mapping each review area to `missing`,
+`explicitly_unknown`, or `stated`. These describe the wording detected in the
+note; `stated` does not mean verified or factually correct. `unknown_areas` lists
+explicit unknowns separately from `missing_areas`. `follow_up_areas` includes
+both, plus next steps without a detected update point. The visual interface and
+GitHub issue body also show explicitly unknown information.
+
+For example, “No logs available” is explicitly unknown evidence, and “Owner:
+unassigned” is explicitly unknown ownership. Neither is credited as a supplied
+value. An empty `Owner:` label is missing. Explicit unknowns generate follow-up
+questions and `[EXPLICITLY UNKNOWN]` draft annotations. Under this conservative
+policy, unresolved unknowns prevent a `GOOD` rating, even when acknowledging them
+is appropriate documentation practice.
+
+Completeness now requires detected event wording, an observation time, and a
+current status. `missing_details` identifies absent basic details. Next steps
+also need a detected update point. Unqualified `Root cause:` and `Root cause is`
+claims are flagged for review. Qualifier matching uses word boundaries.
+
+The original fixture expectations were revised for the stricter contract:
+the complete narrative still has an unconfirmed trigger requiring follow-up;
+the vague and unsupported-claim examples lack basic details; and “no owner” is
+now explicitly unknown rather than missing. These are intentional changes to
+classification, not evidence of improved accuracy on unseen incident notes.
+
+Run the added regression suite with:
+
+```bash
+python3 -m unittest -v test_information_status test_github_issue
+python3 test_quality_checker.py
+```
+
+The rules remain bounded text heuristics. They do not validate timestamps,
+prove evidence, resolve contradictions, or understand every phrasing. The new
+regressions cover documented examples; broader accuracy remains unmeasured.
