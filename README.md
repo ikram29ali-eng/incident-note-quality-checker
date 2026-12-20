@@ -61,6 +61,16 @@ The optional `--publish` flag uses the existing token and destination-confirmati
 flow described below. The structured path bypasses the experimental prose scorer.
 No live structured issue publication has been tested.
 
+## Use from an MCP client
+
+An optional local MCP interface lets a compatible client get a blank template,
+validate structured handoff fields, and prepare Markdown/JSON. It reuses the same
+validation as the form and CLI and returns results without saving files or
+publishing issues. It requires Python 3.11+ and the official MCP Python SDK;
+the existing form and CLI do not need that dependency.
+
+[Setup and runnable MCP demo](MCP.md) · [Verification and limits](MCP-VERIFICATION.md)
+
 ## Help Test It
 
 I’d like feedback from support engineers and anyone who writes or receives

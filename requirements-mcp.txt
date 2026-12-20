@@ -1,0 +1,2 @@
+# Optional local MCP adapter and client tests; Python 3.11+.
+mcp==2.4.0
