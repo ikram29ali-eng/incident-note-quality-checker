@@ -165,6 +165,33 @@ retrieval. It does not establish production readiness or live coverage of error
 conditions. The separate automated checks passed **5/5 note-review fixtures**
 and **7/7 integration tests**; the integration tests use mocked GitHub responses.
 
+### Live Test of Explicitly Unknown Information
+
+On **2026-12-20 (UTC)**, the updated `github_issue.py --publish` command
+successfully created [issue #2 — Explicitly unknown incident information](https://github.com/ikram29ali-eng/incident-note-quality-checker/issues/2).
+The fictional note included an event, observation time, and current status,
+followed by “Impact unknown. No logs available. Owner: unassigned. Escalation
+not recorded. Next step: undecided.” No real incident data was used.
+
+Before publication, the local result was checked for:
+
+- Quality level `NEEDS_IMPROVEMENT`.
+- Five `explicitly_unknown` areas: impact, evidence, escalation, ownership,
+  and next steps.
+- An empty `missing_areas` list: these areas were explicitly acknowledged as
+  unknown rather than omitted.
+- Five `[EXPLICITLY UNKNOWN]` annotations in the generated issue body.
+
+After publication, an independent GitHub read confirmed that the issue title
+and body exactly matched the locally generated payload, including the unknown
+area list, preserved fictional note, annotations, and clarification questions.
+The issue author was verified as `ikram29ali-eng`.
+
+This test verifies the updated unknown-information handling through live issue
+creation and retrieval. It does not establish classification accuracy for
+other wording or live coverage of failure conditions. Issue #1 above records
+the earlier implementation's behavior before the stricter review rules.
+
 ## Existing Tools and Project Scope
 
 Creating GitHub issues programmatically is an established capability:
