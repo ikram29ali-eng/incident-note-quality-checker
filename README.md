@@ -1,6 +1,6 @@
 # Incident Note Quality Checker
 
-An offline, advisory-only Python tool for reviewing fictional or sanitized IT incident notes. It checks whether a note communicates important information clearly and proposes a safer, more complete draft without inventing missing facts.
+A Python tool with offline, advisory-only review and optional GitHub issue publication for reviewing fictional or sanitized IT incident notes. It checks whether a note communicates important information clearly and proposes a safer, more complete draft without inventing missing facts.
 
 > **Use fictional or sanitized data only.** Sanitization is an intended-use policy. The checker does not claim to detect every secret, credential, personal detail, or other sensitive item.
 
@@ -34,11 +34,11 @@ Missing information is shown with visible placeholders such as `[IMPACT NEEDED]`
 
 The project is deliberately bounded:
 
-- Operates locally and offline
+- Note review operates locally and offline; the optional publishing command connects to GitHub only after confirmation
 - Provides advice only
 - Uses fictional or sanitized input only
-- Does not connect to ServiceNow, employer systems, APIs, production environments, or external networks
-- Does not execute commands or take operational action
+- Does not connect to ServiceNow or employer systems; the optional publishing command uses the GitHub REST API
+- Does not execute remediation commands; optional publication creates a GitHub issue
 - Does not submit, update, close, resolve, or escalate incidents
 - Does not replace human review or judgment
 - Does not claim comprehensive sensitive-data detection
@@ -101,5 +101,49 @@ The tests verify exact quality classifications and missing areas, clarification 
 - Results may contain false positives or false negatives when wording differs from expected patterns.
 - It cannot establish whether a statement is true or whether evidence is operationally sufficient.
 - It cannot guarantee detection or removal of sensitive information.
-- It does not store notes, integrate with incident systems, or perform operational work.
+- Offline review does not store notes or integrate with incident systems. Publishing sends the displayed note and review to GitHub and stores them there as an issue.
 - Human review remains required before using any suggested wording.
+
+## Optional GitHub Issue Creation
+
+The separate `github_issue.py` command turns a note review into an issue draft.
+The original review CLI and Tkinter interface remain offline. This feature is
+currently available through the command line only.
+
+Save a fictional or sanitized note in a UTF-8 file, then preview:
+
+```bash
+python3 github_issue.py OWNER/REPO --note-file sanitized-note.txt --title "Incident note review"
+```
+
+To publish, set `GITHUB_TOKEN` securely in your local environment, then run:
+
+```bash
+python3 github_issue.py OWNER/REPO --note-file sanitized-note.txt --title "Incident note review" --publish
+```
+
+Use a fine-grained token restricted to the destination repository with **Issues:
+write** permission. Do not put the token in source files, command arguments, or
+commits. The command shows the exact destination, title, and body, then asks you
+to type `OWNER/REPO` to confirm publication. Ensure the content is sanitized;
+anyone with access to the repository may be able to read it. The tool does not
+redact sensitive information automatically.
+
+A successful response prints the created issue URL. Authentication, access,
+validation, and network errors produce a failure exit code. Requests time out
+after 20 seconds and are never automatically retried. If creation cannot be
+confirmed, check GitHub before retrying because the issue may already exist.
+Credentials are sent only to `api.github.com`; redirects are rejected.
+
+Run integration contract tests without credentials or network requests:
+
+```bash
+python3 -m unittest -v test_github_issue
+python3 test_quality_checker.py
+```
+
+The integration tests cover payload generation, destination validation, HTTP
+request details, error handling, preview, cancellation, and explicit confirmation.
+They mock GitHub responses and do not establish live authentication or creation.
+
+API reference: https://docs.github.com/en/rest/issues/issues#create-an-issue
