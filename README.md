@@ -1,12 +1,19 @@
 # Structured Incident Handoff Assistant
 
-Free, experimental Python software for preparing fictional or sanitized incident
-handoffs. Select known, unknown, or not applicable for each field; preview and
-export a readable handoff. Local review needs no account or external model.
-Licensed under [MIT](LICENSE); you may use, modify, and share it.
+I built this to help write clearer incident handoffs. What do we know, what is
+still unknown, and what does the next person need to do?
 
-> Use fictional or sanitized information only. The app does not redact secrets.
-> This is an early version for feedback, not a verified operational decision tool.
+Fill in the fields, mark each one as known, unknown, or not applicable, then
+export the handoff as Markdown or JSON. If part of the impact is known but the
+region or duration is not, you can keep both in the same handoff.
+
+It runs locally with Python. No account or AI service is needed for the form.
+It is free to use, change, and share under the [MIT license](LICENSE).
+
+![The handoff form filled with fictional data, showing known impact, unknown evidence, and escalation marked not applicable.](docs/images/structured-handoff.png)
+
+*Fictional example. The form records what the writer supplies; it does not verify
+incident facts. Please use fictional or sanitized information when testing it.*
 
 ## Try the Structured Assistant
 
@@ -56,9 +63,16 @@ No live structured issue publication has been tested.
 
 ## Help Test It
 
-Try a fictional handoff, compare it with a plain template, and tell us what was
-clearer, slower, or missing. Use the repository's **Issues → New issue → Handoff
-assistant feedback** template. Never submit private incident information.
+I’d like feedback from support engineers and anyone who writes or receives
+incident handoffs. Try one fictional example and tell me:
+
+- Is the output useful to the person taking over?
+- What is missing or confusing?
+- Would you rather use a plain template?
+
+You can [open a feedback issue](https://github.com/ikram29ali-eng/incident-note-quality-checker/issues/new?template=handoff-feedback.md).
+Please leave out private incident data and credentials. This is an early version,
+and I want to find out whether it helps before adding more to it.
 
 Run checks with:
 
