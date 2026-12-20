@@ -53,6 +53,8 @@ absolute paths on your machine:
 
 Configuration formats vary by host. This example describes stdio clients; it is
 not a claim that any specific desktop or hosted AI application has been tested.
+An actual **Codex CLI 0.179.0** session has been verified separately; see the
+[six-step Codex test and recorded tool results](CODEX-TEST.md).
 Do not type ordinary text into the server's terminal: stdout carries MCP messages.
 
 To call the tools, get a template and pass its `handoff` object as the `handoff`

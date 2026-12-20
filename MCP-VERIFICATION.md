@@ -7,6 +7,7 @@ review. Fictional examples were used throughout.
 | Check | Observed result |
 | --- | --- |
 | Real MCP stdio subprocess suite | **10/10 tests passed**. |
+| Actual Codex CLI 0.179.0 session | **6/6 expected outcomes verified** from recorded MCP requests and responses; see [Codex test](CODEX-TEST.md). |
 | Fresh Python 3.13.3 virtual environment, documented pip installation | Installation succeeded; **10/10 protocol tests passed** and the demo passed again. |
 | Same suite with networking and filesystem writes denied for each server | **10/10 tests passed** using macOS `sandbox-exec`. |
 | Standalone sandbox probe | A loopback connection attempt and filesystem write both failed with permission errors. |
@@ -38,8 +39,8 @@ access and filesystem writes.
 
 ## Limits
 
-- No desktop AI host, browser client, remote HTTP transport, OAuth flow, live
-  incident system, or model-directed tool selection was tested.
+- Model-directed tool use was verified in Codex CLI. No desktop GUI client,
+  browser client, remote HTTP transport, OAuth flow, or live incident system was tested.
 - The sandbox is an optional macOS test condition, not an installed runtime
   restriction or a claim of comprehensive isolation.
 - These checks do not establish incident truth, usability, production readiness,

@@ -70,6 +70,7 @@ publishing issues. It requires Python 3.11+ and the official MCP Python SDK;
 the existing form and CLI do not need that dependency.
 
 [Setup and runnable MCP demo](MCP.md) · [Verification and limits](MCP-VERIFICATION.md)
+· [Actual Codex CLI test](CODEX-TEST.md)
 
 ## Help Test It
 
