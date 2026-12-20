@@ -147,3 +147,37 @@ request details, error handling, preview, cancellation, and explicit confirmatio
 They mock GitHub responses and do not establish live authentication or creation.
 
 API reference: https://docs.github.com/en/rest/issues/issues#create-an-issue
+
+## Verified Live GitHub Test
+
+On **2026-12-20 (UTC)**, the actual `github_issue.py --publish` command
+successfully created [issue #1 — Fictional integration test](https://github.com/ikram29ali-eng/incident-note-quality-checker/issues/1)
+in this repository using a fictional training-dashboard note. The command
+previewed the payload, received the destination-name confirmation, authenticated
+to GitHub, and returned the created issue URL.
+
+An independent read of the issue verified its title, fictional note, generated
+review, and author (`ikram29ali-eng`). The checker classified the note as `GOOD`
+and generated no clarification questions. No real incident data was used.
+
+This verifies one live success path: authenticated issue creation and subsequent
+retrieval. It does not establish production readiness or live coverage of error
+conditions. The separate automated checks passed **5/5 note-review fixtures**
+and **7/7 integration tests**; the integration tests use mocked GitHub responses.
+
+## Existing Tools and Project Scope
+
+Creating GitHub issues programmatically is an established capability:
+
+- [GitHub CLI's `gh issue create`](https://cli.github.com/manual/gh_issue_create)
+  creates issues and accepts their body from a file with `--body-file`.
+- [incident.io's GitHub integration](https://incident.io/integrations)
+  exports incident follow-ups as GitHub Issues and synchronizes changes.
+
+This project makes no claim to have invented issue creation or incident-to-issue
+workflows. Its scope is a small Python implementation combining explainable
+incident-note quality checks, visibly marked missing information, and optional
+GitHub publication after preview and explicit confirmation. It does not provide
+the incident-management and synchronization features of those broader tools.
+If creating an issue from an existing text file is all you need, GitHub CLI
+already supports that task.
