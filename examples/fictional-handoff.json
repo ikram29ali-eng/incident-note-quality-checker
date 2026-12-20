@@ -1,0 +1,56 @@
+{
+  "event": {
+    "state": "known",
+    "value": "Fictional practice portal returned errors.",
+    "reason": "",
+    "unresolved": ""
+  },
+  "observed_at": {
+    "state": "known",
+    "value": "2026-12-20T10:00:00Z",
+    "reason": "",
+    "unresolved": ""
+  },
+  "current_status": {
+    "state": "known",
+    "value": "Investigating in a fictional exercise.",
+    "reason": "",
+    "unresolved": ""
+  },
+  "impact": {
+    "state": "known",
+    "value": "Two fictional sessions failed.",
+    "reason": "",
+    "unresolved": "Affected region has not been established in this fictional exercise."
+  },
+  "evidence": {
+    "state": "unknown",
+    "value": "",
+    "reason": "Simulated trace collection has not run.",
+    "unresolved": ""
+  },
+  "owner": {
+    "state": "known",
+    "value": "Exercise Team",
+    "reason": "",
+    "unresolved": ""
+  },
+  "escalation": {
+    "state": "known",
+    "value": "Fictional lead notified.",
+    "reason": "",
+    "unresolved": ""
+  },
+  "next_action": {
+    "state": "known",
+    "value": "Compare simulated trace with baseline.",
+    "reason": "",
+    "unresolved": ""
+  },
+  "next_update": {
+    "state": "known",
+    "value": "2026-12-20T10:30:00Z",
+    "reason": "",
+    "unresolved": ""
+  }
+}

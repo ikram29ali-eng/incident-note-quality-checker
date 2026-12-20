@@ -1,0 +1,744 @@
+[
+  {
+    "name": "complete_control",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "empty_control",
+    "note": "",
+    "field": "quality_level",
+    "expected": "INSUFFICIENT"
+  },
+  {
+    "name": "impact_unknown",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact unknown. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.impact",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "impact_not_known",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact is not known yet. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.impact",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "evidence_unavailable",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. No logs available. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "evidence_not_collected",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence has not been collected. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "owner_unassigned",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: unassigned. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.ownership",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "owner_not_assigned",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. An owner has not been assigned. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.ownership",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "next_undecided",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: undecided.",
+    "field": "area_status.next_steps",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "next_not_decided",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. We have not decided the next action.",
+    "field": "area_status.next_steps",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "escalation_pending",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation pending. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.escalation",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "escalation_not_known",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Whether escalation occurred is unknown. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.escalation",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "empty_owner",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner:. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "empty_impact",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact:. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.impact",
+    "expected": "missing"
+  },
+  {
+    "name": "empty_evidence",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence:. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.evidence",
+    "expected": "missing"
+  },
+  {
+    "name": "empty_escalation",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation:. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.escalation",
+    "expected": "missing"
+  },
+  {
+    "name": "empty_status",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status:. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.completeness",
+    "expected": "missing"
+  },
+  {
+    "name": "empty_next_action_with_time",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: 10:30 UTC.",
+    "field": "area_status.next_steps",
+    "expected": "missing"
+  },
+  {
+    "name": "owner_synonym",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Team A is responsible for the investigation. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.ownership",
+    "expected": "stated"
+  },
+  {
+    "name": "next_synonym",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Team A will inspect logs and report back at 10:30 UTC.",
+    "field": "area_status.next_steps",
+    "expected": "stated"
+  },
+  {
+    "name": "evidence_synonym",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: screenshot S1 shows three HTTP 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "area_status.evidence",
+    "expected": "stated"
+  },
+  {
+    "name": "relative_update",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update in 30 minutes.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "written_update_time",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at half past ten UTC.",
+    "field": "follow_up_areas",
+    "expected": []
+  },
+  {
+    "name": "invalid_observation_time",
+    "note": "At 99:99 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "negated_current_status",
+    "note": "At 10:00 UTC, the fictional service returned 503. The service is not restored; current state has not been established. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "root_cause_label",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. Root cause: database failure.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "root_cause_synonym",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. The outage resulted from a database failure.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "negated_verification",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. Root cause: database failure, not verified.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "unrelated_qualifier",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. Root cause: database failure; the recovery time is unknown.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "qualified_cause",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. Root cause: suspected database failure.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "negated_cause",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. The outage was not caused by the database.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "resolved_unknown_superseded",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. Earlier impact unknown; now confirmed as two affected users.",
+    "field": "area_status.impact",
+    "expected": "stated"
+  },
+  {
+    "name": "contradictory_owners",
+    "note": "At 10:00 UTC, the fictional service returned 503. Current status: investigating. Impact: two users unable to log in. Evidence: log L1 recorded three 503 responses. Escalation: support lead notified. Owner: Team A. Next step: review logs and provide an update at 10:30 UTC. Owner: Team B. No handover has occurred.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "fresh_control",
+    "note": "At 11:15 UTC, the fictional inventory returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "owner_pending",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: pending. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.ownership",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "impact_awaiting_assessment",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: awaiting assessment. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.impact",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "trace_not_available",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Trace data is not available yet. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "future_observation",
+    "note": "At 25:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "minute_boundary",
+    "note": "At 11:75 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "valid_relative_update",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report in 15 minutes.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "causal_alternative",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. The deployment triggered the outage. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "separate_clause_qualification",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Root cause: storage failure; mitigation may take an hour. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "no_confirmed_cause",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Root cause: not yet established. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "two_owners_no_handover_word",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Owner: Exercise Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "resolved_old_unknown",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact was unknown at 11:16. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.impact",
+    "expected": "stated"
+  },
+  {
+    "name": "explicit_no_escalation_required",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: not required under the exercise policy. Owner: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.escalation",
+    "expected": "stated"
+  },
+  {
+    "name": "action_missing_but_time_supplied",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner: Practice Team. Next action: at 11:45 UTC.",
+    "field": "area_status.next_steps",
+    "expected": "missing"
+  },
+  {
+    "name": "owner_empty_newline",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Owner:\nNext review is scheduled. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "named_owner_different_syntax",
+    "note": "At 11:15 UTC, the fictional catalog returned errors. Current status: investigating. Impact: three users unable to search. Evidence: trace T8 recorded four errors. Escalation: support lead notified. Investigation lead: Practice Team. Next action: inspect trace T8 and report at 11:45 UTC.",
+    "field": "area_status.ownership",
+    "expected": "stated"
+  },
+  {
+    "name": "baseline",
+    "note": "At 16:20 UTC, the fictional exercise sandbox gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "pending_impact",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: pending. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.impact",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "unassigned_lead",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Investigation lead: unassigned. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.ownership",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "explicit_evidence_pending",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: pending. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "cause_uncertain",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Root cause: possibly a queue failure. Next step: compare logs and report at 16:50 UTC.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "causal_trigger",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. A queue failure triggered the incident. Next step: compare logs and report at 16:50 UTC.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "unsupported_due_to",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. The errors were due to a queue failure. Next step: compare logs and report at 16:50 UTC.",
+    "field": "has_unsupported",
+    "expected": true
+  },
+  {
+    "name": "verified_cause",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Log confirms the errors were due to a queue failure. Next step: compare logs and report at 16:50 UTC.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "withdrawn_causal_hypothesis",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. The deployment did not trigger the outage. Next step: compare logs and report at 16:50 UTC.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "no_cause_established",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Root cause remains undetermined. Next step: compare logs and report at 16:50 UTC.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "confirmed_handover",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Previous owner: Lab Team. Handover completed at 16:25 UTC. Current owner: Drill Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "duplicate_owner",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "late_night_valid",
+    "note": "At 23:59 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "missing_details",
+    "expected": []
+  },
+  {
+    "name": "invalid_update_time",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:99 UTC.",
+    "field": "quality_level",
+    "expected": "NEEDS_IMPROVEMENT"
+  },
+  {
+    "name": "no_action_future_date",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: tomorrow.",
+    "field": "area_status.next_steps",
+    "expected": "missing"
+  },
+  {
+    "name": "unknown_plus_impact_value",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect; duration unknown. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.impact",
+    "expected": "stated"
+  },
+  {
+    "name": "no_logs_but_trace_present",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: no logs available, but trace T9 shows connection errors. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.evidence",
+    "expected": "stated"
+  },
+  {
+    "name": "owner_not_required",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner: not required. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "whitespace_owner",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: log G7 recorded connection errors. Escalation: support lead notified. Owner:   . Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "future_only_evidence",
+    "note": "At 16:20 UTC, the fictional exercise gateway returned errors. Current status: investigating. Impact: five users unable to connect. Evidence: logs will be collected tomorrow. Escalation: support lead notified. Owner: Lab Team. Next step: compare logs and report at 16:50 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "control",
+    "note": "At 08:10 UTC, the fictional demo learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "known_impact_unknown_duration",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: seven users unable to load exercises; duration is unknown. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "impact"
+    ]
+  },
+  {
+    "name": "reversed_mixed_impact",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: duration unknown; seven users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.impact",
+    "expected": "stated"
+  },
+  {
+    "name": "unknown_extent",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: exercise loading unavailable; number of affected users unknown. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "impact"
+    ]
+  },
+  {
+    "name": "logs_missing_trace_known",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: no logs available, but trace Q4 recorded connection errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "evidence"
+    ]
+  },
+  {
+    "name": "reverse_evidence",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: trace Q4 shows errors, but no logs available. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "stated"
+  },
+  {
+    "name": "future_measurement",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: measurements will be collected tomorrow. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "scheduled_measurement",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: measurements are scheduled for tomorrow. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "not_required_owner",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: not required. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "owner_not_applicable",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: N/A. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "valid_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Previous owner: Practice Team. Handover completed at 08:15 UTC. Current owner: Exercise Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": []
+  },
+  {
+    "name": "pending_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Previous owner: Practice Team. Handover pending. Current owner: Exercise Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "denied_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Previous owner: Practice Team. No handover completed at 08:15 UTC. Current owner: Exercise Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "prose_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Exercise Team at 08:15 UTC; Exercise Team accepted. Owner: Exercise Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": []
+  },
+  {
+    "name": "impossible_transfer_time",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Previous owner: Practice Team. Handover completed at 28:15 UTC. Current owner: Exercise Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "cause_qualifier",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Root cause: possibly a cache failure. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "has_unsupported",
+    "expected": false
+  },
+  {
+    "name": "baseline",
+    "note": "At 08:10 UTC, the fictional training service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "unknown_customer_count",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: portal unavailable; count of affected customers is unknown. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "impact"
+    ]
+  },
+  {
+    "name": "unknown_count_synonym",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: portal unavailable; affected-user total is undetermined. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "impact"
+    ]
+  },
+  {
+    "name": "scheduled_next_day",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: traces are scheduled for tomorrow. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "scheduled_date",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: measurements are scheduled for 2026-12-21. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "evidence_scheduled_not_executed",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: collection is planned for tomorrow. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "owner_na",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: N/A. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "owner_none",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: none. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "completed_prose_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Training Team at 08:20 UTC; Training Team accepted. Owner: Training Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": []
+  },
+  {
+    "name": "wrong_accepting_team",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Training Team at 08:20 UTC; Other Team accepted. Owner: Training Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "wrong_final_owner",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Training Team at 08:20 UTC; Training Team accepted. Owner: Other Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "negated_prose_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. No ownership transferred to Training Team at 08:20 UTC; Training Team accepted. Owner: Training Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "accepted_with_different_punctuation",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Training Team at 08:20 UTC. Training Team accepted. Owner: Training Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": []
+  },
+  {
+    "name": "future_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership will transfer to Training Team at 08:20 UTC; acceptance pending. Owner: Training Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "evidence_present_and_future",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors; additional measurements are scheduled for tomorrow. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "stated"
+  },
+  {
+    "name": "same_owner_repeat",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": []
+  },
+  {
+    "name": "control",
+    "note": "At 08:10 UTC, the fictional fictional catalog returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "quality_level",
+    "expected": "GOOD"
+  },
+  {
+    "name": "planned_trace_then_log",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: trace collection is planned for tomorrow; log S5 shows timeout errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "stated"
+  },
+  {
+    "name": "negated_log_confirmation",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log S5 did not confirm the suspected fault. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "no_evidence",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. No supporting evidence available. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "future_log_with_recorded_word",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log S5 will show recorded failures after collection tomorrow. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.evidence",
+    "expected": "explicitly_unknown"
+  },
+  {
+    "name": "available_sample_pending_more",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: measurement M6 recorded latency; additional traces are pending. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "evidence"
+    ]
+  },
+  {
+    "name": "unknown_count_varied",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: portal unavailable; affected customer count is unknown. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "impact"
+    ]
+  },
+  {
+    "name": "unknown_region",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises; affected region unknown. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "mixed_areas",
+    "expected": [
+      "impact"
+    ]
+  },
+  {
+    "name": "negated_acceptance",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Lab Team at 08:20 UTC. Lab Team never accepted. Owner: Lab Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "valid_transfer_newline",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Lab Team at 08:20 UTC\nLab Team accepted. Owner: Lab Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": []
+  },
+  {
+    "name": "valid_then_unresolved",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Lab Team at 08:20 UTC. Lab Team accepted. Owner: Lab Team. Owner: Drill Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "acceptance_precedes_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Lab Team accepted. Ownership transferred to Lab Team at 08:20 UTC. Owner: Lab Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "negated_structured_handover",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Previous owner: Practice Team. Handover not completed at 08:20 UTC. Current owner: Lab Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  },
+  {
+    "name": "none_owner",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: none. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "unknown_owner_dash",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: -. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "area_status.ownership",
+    "expected": "missing"
+  },
+  {
+    "name": "invalid_time_transfer",
+    "note": "At 08:10 UTC, the fictional learning service returned errors. Current status: investigating. Impact: two users unable to load exercises. Evidence: log R2 recorded errors. Escalation: support lead notified. Owner: Practice Team. Ownership transferred to Lab Team at 08:75 UTC. Lab Team accepted. Owner: Lab Team. Next step: inspect logs and report at 08:40 UTC.",
+    "field": "conflicting_areas",
+    "expected": [
+      "ownership"
+    ]
+  }
+]

@@ -1,8 +1,77 @@
-# Incident Note Quality Checker
+# Structured Incident Handoff Assistant
 
-A Python tool with offline, advisory-only review and optional GitHub issue publication for reviewing fictional or sanitized IT incident notes. It checks whether a note communicates important information clearly and proposes a safer, more complete draft without inventing missing facts.
+Free, experimental Python software for preparing fictional or sanitized incident
+handoffs. Select known, unknown, or not applicable for each field; preview and
+export a readable handoff. Local review needs no account or external model.
+Licensed under [MIT](LICENSE); you may use, modify, and share it.
 
-> **Use fictional or sanitized data only.** Sanitization is an intended-use policy. The checker does not claim to detect every secret, credential, personal detail, or other sensitive item.
+> Use fictional or sanitized information only. The app does not redact secrets.
+> This is an early version for feedback, not a verified operational decision tool.
+
+## Try the Structured Assistant
+
+Clone the repository first:
+
+```bash
+git clone https://github.com/ikram29ali-eng/incident-note-quality-checker.git
+cd incident-note-quality-checker
+```
+
+Use Python 3.10 or newer. The desktop form needs Tkinter. No third-party Python
+packages are required. On systems without Tkinter, use the CLI.
+
+```bash
+python3 visual_app.py
+python3 handoff.py --input examples/fictional-handoff.json
+python3 handoff.py --template > my-handoff.json
+```
+
+The form has fields for event, observation time, current status, impact,
+evidence, accountable owner, escalation, next action, and next update.
+
+- **Known:** supply a value. Add unresolved details separately for mixed information.
+- **Unknown:** explain what is unresolved or unavailable.
+- **Not applicable:** explain why that field does not apply.
+
+The form starts without selected states. It checks required values and reasons,
+valid timestamp formats with timezones, and that the next update does not precede
+the observation. It does not infer facts or verify that a writer selected the
+correct state. Not-applicable choices are recorded for human review, not approved
+by the software. “Fields recorded” means the form is complete, not that the
+incident is ready for handoff or resolved.
+
+Use **Validate and preview**, then **Save handoff JSON** or **Export Markdown**.
+Exports include declared unknowns and exclusions. Files stay local unless you
+explicitly choose GitHub publication.
+
+Preview a structured handoff as an issue:
+
+```bash
+python3 github_issue.py OWNER/REPO --handoff-file examples/fictional-handoff.json --title "Fictional handoff"
+```
+
+The optional `--publish` flag uses the existing token and destination-confirmation
+flow described below. The structured path bypasses the experimental prose scorer.
+No live structured issue publication has been tested.
+
+## Help Test It
+
+Try a fictional handoff, compare it with a plain template, and tell us what was
+clearer, slower, or missing. Use the repository's **Issues → New issue → Handoff
+assistant feedback** template. Never submit private incident information.
+
+Run checks with:
+
+```bash
+python3 -m unittest discover
+python3 test_quality_checker.py
+python3 visual_app.py --smoke-test
+```
+
+The legacy free-text checker remains available via `python3 quality_checker.py`
+and `python3 visual_app.py --free-text`. Its evaluation history and known wording
+failures appear below; those results do not validate the new structured workflow.
+The following sections describe that earlier checker.
 
 ## What It Reviews
 
@@ -246,3 +315,124 @@ python3 test_quality_checker.py
 The rules remain bounded text heuristics. They do not validate timestamps,
 prove evidence, resolve contradictions, or understand every phrasing. The new
 regressions cover documented examples; broader accuracy remains unmeasured.
+
+## Broader Evaluation (Not a Reliability Claim)
+
+The 33 targeted cases from the wider fictional-note evaluation are stored in
+`evaluation_regressions.json` and exercised by `test_evaluation_regressions.py`.
+Run `python3 -m unittest discover` and `python3 test_quality_checker.py`.
+The 33 targeted assertions pass after changes to field recognition, empty-value
+handling, clock-time recognition, clause-level causal review, and limited
+recognition of superseded impact statements and conflicting owner labels.
+`conflicting_areas` reports the detected ownership conflict.
+
+A separate fresh set of 16 fictional notes met 10 targeted expectations and
+failed six. Remaining issues include “awaiting assessment” and “not available
+yet” unknown wording, “triggered the outage” causal wording, “root cause: not yet
+established” being incorrectly flagged, conflicting owners without explicit
+handover wording, and “Investigation lead” ownership wording. These failures
+were not used to tune the implementation. A fixture regression discovered during
+verification was corrected, and rerunning both sets preserved the 33/33 and
+10/16 results. Synthetic cases authored by the implementer are not independent
+validation or representative accuracy measurements. Human review remains needed.
+
+### Follow-up Evaluation: Six Additional Fixes
+
+The regression corpus now contains 49 cases (the original 33 plus the first
+fresh set of 16). All 49 targeted assertions pass. Additional rules recognize
+“awaiting assessment,” “not available yet,” “Investigation lead,” and the tested
+“triggered the outage/incident” causal wording. “Root cause: not yet established”
+is no longer treated as an affirmative causal claim. Differing `Owner:` labels
+trigger ownership follow-up without requiring the word “handover.” This is a
+conservative conflict heuristic and can flag legitimate transfers.
+
+A second fresh set of 20 fictional notes passed 15 targeted expectations and
+failed five. Remaining failures: a completed owner handover is flagged; unknown
+duration makes stated impact appear wholly unknown; absent logs override a
+supplied trace in the same clause; “Owner: not required” counts as a supplied
+owner; and evidence promised for tomorrow counts as already stated evidence.
+No implementation changes were made to fit this second fresh set. These results
+remain synthetic, author-defined checks rather than independent validation.
+No reliability claim follows from the accumulated regression pass rate.
+
+### Mixed Information and Owner Handovers
+
+The regression corpus now includes 69 targeted cases. Known impact with an
+unknown duration and supplied trace evidence with unavailable logs retain
+`area_status: stated`, while `mixed_areas` and `unknown_details` preserve the
+unresolved parts. Mixed areas receive follow-up and `[PARTIALLY UNKNOWN]`
+annotations rather than a claim that the whole field is missing. This support
+is currently limited to the tested duration and log-availability patterns.
+The visual interface and GitHub issue body surface partially unknown areas.
+Evidence that “will be collected” is explicitly unknown; `Owner: not required`
+is missing ownership. A previous-owner/current-owner sequence with a completed,
+valid-time handover is accepted; differing owners without that pattern still
+require review. These are documentation heuristics, not factual verification.
+
+All 69 accumulated evaluation assertions, 22 other unit tests, and five fixture
+cases pass. Four focused unit tests cover mixed values, future evidence, and
+incomplete handovers. A third fresh set met 12/16 targeted expectations. Remaining
+failures: unknown affected-user counts are not preserved as mixed details;
+measurements “scheduled for tomorrow” count as stated evidence; `Owner: N/A`
+counts as stated ownership; and an accepted transfer expressed in prose is
+flagged. No implementation changes were made to fit that fresh set. Tests are
+synthetic and authored by the implementer, not independent validation.
+
+### Fourth Evaluation Round
+
+The accumulated regression corpus contains 85 targeted cases, all passing.
+The latest fixes preserve unknown affected-user/customer counts alongside known
+service unavailability, recognize the tested scheduled-evidence wording, reject
+`Owner: N/A`, and accept the tested prose transfer only when its target,
+accepting team, and final owner match.
+
+A fourth fresh set passed 10/16 targeted expectations. Remaining failures:
+“affected-user total is undetermined” is not retained as a mixed detail;
+“collection is planned for tomorrow” counts as stated evidence; `Owner: none`
+counts as stated ownership; a negated prose transfer is mistakenly accepted;
+a legitimate transfer with a period instead of a semicolon is flagged; and
+future additional measurements override evidence already supplied in the same
+statement. No code was adjusted to fit this fourth set. In particular, the
+negated-transfer failure makes the new prose-transfer heuristic unsuitable as
+an authoritative ownership check. Human review is required. The fresh sets
+are synthetic, implementer-authored evaluations, not independent validation.
+
+### Clause and Transition Parsing
+
+Evidence availability is now evaluated per assertion clause, rather than using
+the last matching sentence for the whole evidence area. Available observations
+and planned or unavailable sources are aggregated separately: stated evidence
+is preserved alongside `unknown_details` and `mixed_areas`. Negation of an
+incident event does not itself negate evidence recording that event.
+
+Ownership review now walks adjacent owner declarations and checks intervening
+completed handover events. A prose transfer must name the final owner, precede
+that team's affirmative acceptance, and contain a valid clock time. Negated
+transfer or acceptance clauses cannot resolve a conflict. A completed transition
+does not excuse a later unresolved owner change. The supported structured
+previous-owner/current-owner pattern remains available. These are constrained
+text rules, not a general natural-language parser or factual verification.
+
+All 101 accumulated evaluation assertions pass. Four focused parsing tests
+exercise evidence ordering, negation scope, and multiple ownership transitions.
+A fifth fresh set passes 13/16 targeted expectations. Remaining failures: “log
+S5 will show recorded failures after collection tomorrow” counts as available
+evidence; an unknown affected region is not retained as mixed impact; and
+`Owner: -` counts as stated ownership. No changes were made to fit this fresh
+set. Synthetic implementer-authored evaluation does not establish reliability.
+
+### Sixth Evaluation Round
+
+The accumulated corpus now contains 117 targeted evaluation assertions, all
+passing. Future evidence verbs (`will show`, `will record`, `will confirm`,
+`will contain`) take precedence over past-looking words in the same clause.
+Unknown affected-region details are retained alongside stated impact. An ASCII
+hyphen alone in an owner field is missing ownership. Three focused unit tests
+also exercise these cases and their follow-up output.
+
+The sixth fresh fictional-note evaluation passed 12/16 targeted expectations.
+Remaining failures: conditional evidence (“would show”), future verbs separated
+by an adverb (“will eventually show”), unknown affected-location wording, and an
+em dash owner placeholder. No implementation changes were made to fit this
+fresh set. These synthetic cases are authored by the implementer and are not
+independent validation or a representative accuracy estimate.

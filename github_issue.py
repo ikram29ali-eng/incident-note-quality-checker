@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib import error, request
 
 from quality_checker import check_note
+from handoff import render_handoff
 
 
 class GitHubIssueError(Exception):
@@ -26,6 +27,7 @@ def build_issue(note: str, title: str) -> dict[str, str]:
         "## Incident note quality review\n\n"
         f"Quality: {review['quality_level']}\n\n"
         f"Explicitly unknown areas: {', '.join(review['unknown_areas']) or 'None'}\n\n"
+        f"Partially unknown areas: {', '.join(review['mixed_areas']) or 'None'}\n\n"
         "### Note and suggested improvements\n\n"
         f"{review['proposed_improved_note']}\n\n"
         "### Clarification questions\n\n"
@@ -90,13 +92,21 @@ def create_issue(repository: str, issue: dict[str, str], token: str) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository", help="Destination owner/name")
-    parser.add_argument("--note-file", required=True, type=Path, help="UTF-8 fictional or sanitized note")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--note-file", type=Path, help="UTF-8 fictional or sanitized note")
+    source.add_argument("--handoff-file", type=Path, help="Structured handoff JSON")
     parser.add_argument("--title", required=True)
     parser.add_argument("--publish", action="store_true", help="Ask for confirmation after preview; otherwise preview only")
     args = parser.parse_args(argv)
     try:
         validate_repository(args.repository)
-        issue = build_issue(args.note_file.read_text(encoding="utf-8"), args.title)
+        if args.handoff_file:
+            body = render_handoff(json.loads(args.handoff_file.read_text(encoding="utf-8")))
+            if not args.title.strip() or len(args.title) > 256 or len(body) > 65536:
+                raise ValueError("Issue title or handoff body is empty or too long.")
+            issue = {"title": args.title.strip(), "body": body}
+        else:
+            issue = build_issue(args.note_file.read_text(encoding="utf-8"), args.title)
         print(f"Destination: https://github.com/{args.repository}\n")
         print(json.dumps(issue, indent=2, ensure_ascii=False))
         if not args.publish:
